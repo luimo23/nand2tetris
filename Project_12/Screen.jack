@@ -1,0 +1,133 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+/**
+ * A library of functions for displaying graphics on the screen.
+ * The Hack physical screen consists of 512 rows (indexed 0..511, top to bottom)
+ * of 256 pixels each (indexed 0..255, left to right). The top left pixel on 
+ * the screen is indexed (0,0).
+ */
+class Screen {
+    static boolean current_color;
+    static int memory_location;
+
+    /** Initializes the Screen. */
+    function void init() {
+        do Screen.setColor(true);
+        let memory_location = 16384;
+        return;
+    }
+
+    /** Erases the entire screen. */
+    function void clearScreen() {
+        // for i in (memory_location, 8192-1) // 8192 words in screen
+        var int i;
+        let i = 0;
+        while (i < 8192) {
+            do Memory.poke(memory_location+i,0);
+            let i = i + 1;
+        }
+        return;
+    }
+
+    /** Sets the current color, to be used for all subsequent drawXXX commands.
+     *  Black is represented by true, white by false. */
+    function void setColor(boolean b) {
+        let current_color = b;
+        return;
+    }
+
+    /** Draws the (x,y) pixel, using the current color. */
+    function void drawPixel(int x, int y) { // x col, y row
+        // get word there
+        // get decimal of this one pixel being 1 (2**n)
+        // "and" those to and peek the result
+        var int col_offset, bit, mask, word_adress, old_word, new_word;
+        let col_offset = x / 16;
+        let bit = x - (col_offset*16); // modulo
+        let mask = 1;
+        while (bit > 0) {
+            let mask = mask + mask;
+            let bit = bit - 1;
+        }
+
+        let word_adress = y*32 + col_offset;
+        let old_word = Memory.peek(memory_location+word_adress);
+        
+        if (current_color) {
+            let new_word = old_word | mask; // oder Maske, rechte Seite nur ein nicht-null bit enthält
+        }
+        else {
+            let new_word = old_word & ~mask;
+        }
+        
+        do Memory.poke(memory_location+word_adress,new_word);
+        return;
+
+    }
+
+    /** Draws a line from pixel (x1,y1) to pixel (x2,y2), using the current color. */
+    function void drawLine(int x1, int y1, int x2, int y2) {
+        var int a, b; // track num steps right and up
+        var int dx, dy, diff, sign_dx, sign_dy;
+        let sign_dx = 1;
+        let sign_dy = 1;
+
+        let a = 0;
+        let b = 0;
+        let dx = x2 - x1;
+        let dy = y2 - y1;
+
+        if (dx < 0) {
+            let sign_dx = -1;
+        }
+
+        if (dy < 0) {
+            let sign_dy = -1;
+        } 
+
+        let diff = 0; // diff = abs(a*dy) - abs(b*dx)
+        while (~(Math.abs(a) > Math.abs(dx)) & ~(Math.abs(b) > Math.abs(dy))) { // a<=dx, b<=dy dy = 0
+            do Screen.drawPixel(x1+a,y1+b);
+            if ((diff < 0) | (dy = 0) ) { // overshoot condition
+                let a = a + sign_dx;
+                let diff = diff + Math.abs(dy);
+            }
+            else {
+                let b = b + sign_dy; // default is step down; fix for when line is horizontal
+                let diff = diff - Math.abs(dx);
+            }
+        }
+        return;
+
+    }
+
+    /** Draws a filled rectangle whose top left corner is (x1, y1)
+     *  and bottom right corner is (x2,y2), using the current color. */
+    function void drawRectangle(int x1, int y1, int x2, int y2) {
+        var int y;
+        if ((x1 > x2) | (y1 > y2)) { // y wächst nach unten
+            do Output.printString("Invalid input.");
+        }
+        else {
+            let y = y1;
+            while (~(y > y2)) {
+                do Screen.drawLine(x1,y,x2,y);
+                let y = y + 1;
+            }
+        }
+        return;
+    }
+
+    /** Draws a filled circle of radius r<=181 around (x,y), using the current color. */
+    function void drawCircle(int x, int y, int r) {
+        var int dx, dy;
+        let dy = -r;
+        while (~(dy > r )) {
+            let dx = Math.sqrt(r*r-(dy*dy));
+            do Screen.drawLine(x-dx,y+dy,x+dx,y+dy);
+            let dy = dy + 1;
+        }
+        return;
+    }
+}

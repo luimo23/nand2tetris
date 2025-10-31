@@ -1,0 +1,101 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+/**
+ * This library provides two services: direct access to the computer's main
+ * memory (RAM), and allocation and recycling of memory blocks. The Hack RAM
+ * consists of 32,768 words, each holding a 16-bit binary number.
+ */ 
+class Memory {
+    static Array memory;
+    static Array freeList;
+
+    /** Initializes the class. */
+    function void init() {
+        var int heapBase;
+        let heapBase = 2048;
+        let memory = 0;
+        let freeList = heapBase;
+        let freeList[0] = 16384 - heapBase;
+        let freeList[1] = null;
+        return;
+    }
+
+    /** Returns the RAM value at the given address. */
+    function int peek(int address) {
+        return memory[address];
+    }
+
+    /** Sets the RAM value at the given address to the given value. */
+    function void poke(int address, int value) {
+        let memory[address] = value;
+        return;
+    }
+
+    /** Finds an available RAM block of the given size and returns
+     *  a reference to its base address. */
+    function Array alloc(int size) {
+        var Array segment, block;
+        var int carve_size, segment_size, next_pointer;
+
+        //1. traverse linked list
+        //2. when segment zero, dispose it
+        //3. don't forget last pointer adress
+        let carve_size = size + 1;
+        // first fit
+        let segment = freeList;
+        while (~(segment[0] > carve_size) & ~(segment = 0)) { //larger because of next-pointer
+            let segment = segment[1]; // next segment
+        }
+        if (segment = 0) {
+            do Output.printString("No segment found.");
+            return -1;
+        }
+        // here segment[0] > carve_size is fulfilled
+        let segment_size = segment[0]; // store size
+        let next_pointer = segment[1]; // store pointer
+        let block = segment; // set block adress to segment
+        let segment = segment + carve_size; // shift segment
+        let segment[0] = segment_size - carve_size; // set segment size
+        let segment[1] = next_pointer; // set next pointer
+        let block[0] = carve_size; // set size of carved block
+
+        let freeList = segment;
+        return block + 1;
+    }
+
+    /** De-allocates the given object (cast as an array) by making
+     *  it available for future allocations. */
+    function void deAlloc(Array o) {
+        var Array segment, other_segment;
+        var int nextPointer;
+        // defragmentation
+        // fix!
+        let segment = freeList;
+
+        while (~(segment = 0)) { // indicates end
+            let other_segment = segment[1]; // start at one element next
+            while (~(other_segment = 0)) {
+                if (other_segment = (segment + segment[0])) {// if segments are physically next to each other
+                    let segment[0] = segment[0] + other_segment[0]; // update segment length
+                    let segment[1] = other_segment[1]; // update next pointer
+                }
+                else {
+                    if (segment = (other_segment + other_segment[0])) {// if segments are physically next to each other
+                    let other_segment[0] = other_segment[0] + segment[0]; // update segment length
+                    let segment = other_segment;
+                    //let other_segment[1] = segment[1]; // update next pointer
+                }
+                }
+                let other_segment = other_segment[1]; // jump to next other_segment
+            }
+            let nextPointer = segment + 1;
+            let segment = segment[1]; // jump to next segment
+        }
+
+        // append block to last segment
+        do Memory.poke(nextPointer, o - 1);
+        do Memory.poke(o, 0); // zero is nullPointer
+        return;
+    }    
+}

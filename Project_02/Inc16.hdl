@@ -1,0 +1,87 @@
+// This file is part of www.nand2tetris.org
+// and the book "The Elements of Computing Systems"
+// by Nisan and Schocken, MIT Press.
+// File name: projects/2/Inc16.hdl
+/**
+ * 16-bit incrementer:
+ * out = in + 1
+ */
+CHIP Inc16 {
+    IN in[16];
+    OUT out[16];
+
+    PARTS:
+    //// Replace this comment with your code.
+   // Not(in= in[0], out= notin0);
+   // Or(a= notin0, b= in[0], out= w0);
+//
+   // Not(in= in[1], out= notin1);
+   // And(a= notin1, b= in[1], out= w1);
+//
+   // Not(in= in[2], out= notin2);
+   // And(a= notin2, b= in[2], out= w2);
+//
+   // Not(in= in[3], out= notin3);
+   // And(a= notin3, b= in[3], out= w3);
+//
+   // Not(in= in[4], out= notin4);
+   // And(a= notin4, b= in[4], out= w4);
+//
+   // Not(in= in[5], out= notin5);
+   // And(a= notin5, b= in[5], out= w5);
+//
+   // Not(in= in[6], out= notin6);
+   // And(a= notin6, b= in[6], out= w6);
+//
+   // Not(in= in[7], out= notin7);
+   // And(a= notin7, b= in[7], out= w7);
+//
+   // Not(in= in[8], out= notin8);
+   // And(a= notin8, b= in[8], out= w8);
+//
+   // Not(in= in[9], out= notin9);
+   // And(a= notin9, b= in[9], out= w9);
+//
+   // Not(in= in[10], out= notin10);
+   // And(a= notin10, b= in[10], out= w10);
+//
+   // Not(in= in[11], out= notin11);
+   // And(a= notin11, b= in[11], out= w11);
+//
+   // Not(in= in[12], out= notin12);
+   // And(a= notin12, b= in[12], out= w12);
+//
+   // Not(in= in[13], out= notin13);
+   // And(a= notin13, b= in[13], out= w13);
+//
+   // Not(in= in[14], out= notin14);
+   // And(a= notin14, b= in[14], out= w14);
+//
+   // Not(in= in[15], out= notin15);
+   // And(a= notin15, b= in[15], out= w15);
+//
+   // HalfAdder(a= in[0], b= w0, sum= out[0], carry= carry0);
+   // FullAdder(a= in[1], b= w1, c= carry0, sum= out[1], carry= carry1);
+   // FullAdder(a= in[2], b= w2, c= carry1, sum= out[2], carry= carry2);
+   // FullAdder(a= in[3], b= w3, c= carry2, sum= out[3], carry= carry3);
+   // FullAdder(a= in[4], b= w4, c= carry3, sum= out[4], carry= carry4);
+   // FullAdder(a= in[5], b= w5, c= carry4, sum= out[5], carry= carry5);
+   // FullAdder(a= in[6], b= w6, c= carry5, sum= out[6], carry= carry6);
+   // FullAdder(a= in[7], b= w7, c= carry6, sum= out[7], carry= carry7);
+   // FullAdder(a= in[8], b= w8, c= carry7, sum= out[8], carry= carry8);
+   // FullAdder(a= in[9], b= w9, c= carry8, sum= out[9], carry= carry9);
+   // FullAdder(a= in[10], b= w10, c= carry9, sum= out[10], carry= carry10);
+   // FullAdder(a= in[11], b= w11, c= carry10, sum= out[11], carry= carry11);
+   // FullAdder(a= in[12], b= w12, c= carry11, sum= out[12], carry= carry12);
+   // FullAdder(a= in[13], b= w13, c= carry12, sum= out[13], carry= carry13);
+   // FullAdder(a= in[14], b= w14, c= carry13, sum= out[14], carry= carry14);
+   // FullAdder(a= in[15], b= w15, c= carry14, sum= out[15], carry= carry15);
+    
+   //Add16(a = in, b[0] = true, out = out);
+   //apparently not connecting input pins means False
+
+    Not16(in=in, out=notin);
+    Add16(a=notin, b=true, out=w1);
+    Not16(in=w1, out=out);
+
+}
