@@ -45,11 +45,8 @@ class Screen {
         var int col_offset, bit, mask, word_adress, old_word, new_word;
         let col_offset = x / 16;
         let bit = x - (col_offset*16); // modulo
-        let mask = 1;
-        while (bit > 0) {
-            let mask = mask + mask;
-            let bit = bit - 1;
-        }
+
+        let mask = Math.twoToThe(bit);
 
         let word_adress = y*32 + col_offset;
         let old_word = Memory.peek(memory_location+word_adress);
@@ -64,6 +61,10 @@ class Screen {
         do Memory.poke(memory_location+word_adress,new_word);
         return;
 
+    }
+
+    function void drawHorizontalLine(int x1,int x2,int y) {
+        return;
     }
 
     /** Draws a line from pixel (x1,y1) to pixel (x2,y2), using the current color. */
