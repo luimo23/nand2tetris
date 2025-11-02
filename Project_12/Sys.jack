@@ -30,7 +30,7 @@ class Sys {
         let subcounter = 0;
 
         while (counter < duration) {
-            while (subcounter < 300) {
+            while (subcounter < 150) {
                 let subcounter = subcounter + 1; // 1ms??
             }
             let counter = counter + 1;
