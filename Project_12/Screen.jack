@@ -42,14 +42,14 @@ class Screen {
         // get word there
         // get decimal of this one pixel being 1 (2**n)
         // "and" those to and peek the result
-        var int col_offset, bit, mask, word_adress, old_word, new_word;
+        var int col_offset, bit, mask, word_address, old_word, new_word;
         let col_offset = x / 16;
         let bit = x - (col_offset*16); // modulo
 
         let mask = Math.twoToThe(bit);
 
-        let word_adress = y*32 + col_offset;
-        let old_word = Memory.peek(memory_location+word_adress);
+        let word_address = y*32 + col_offset;
+        let old_word = Memory.peek(memory_location+word_address);
         
         if (current_color) {
             let new_word = old_word | mask; // oder Maske, rechte Seite nur ein nicht-null bit enthält
@@ -58,12 +58,12 @@ class Screen {
             let new_word = old_word & ~mask;
         }
         
-        do Memory.poke(memory_location+word_adress,new_word);
+        do Memory.poke(memory_location+word_address,new_word);
         return;
 
     }
 
-    function void drawHorizontalLine(int x1,int x2,int y) {
+    function void drawHorizontalLine(int x1, int x2,int y) {
         return;
     }
 
