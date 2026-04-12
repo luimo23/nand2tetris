@@ -11,5 +11,8 @@ CHIP And {
     OUT out;
     
     PARTS:
+    Nand(a= a, b= b, out= nandab1);
+    Nand(a= a, b= b, out= nandab2);
+    Nand(a= nandab1, b= nandab2, out= out);
     
 }
