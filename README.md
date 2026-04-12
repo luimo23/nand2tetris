@@ -1,32 +1,56 @@
-# TODO
+## nand2tetris project
+
+This repository contains my implementation of the Hack computer platform, described in the book Elements of Computing Systems.
+In this project a fully-fledged 16-bit computer platform including a compiler for an object-oriented high level language ("Jack") are built from the ground up starting at logic gates. The correctness of the code is ensured by the test scripts supplied by the book authors.
+
+### Repo description
+#### Hardware part
+#### Project 1
+    - basic logic gates AND, OR, XOR etc. plus their 16-bit versions
+    - basic, multi-bit and multi-way multiplexor and demultiplexor
+#### Project 2
+    - half- and full-adder
+    - arithmetic logical unit (ALU)
+#### Project 3
+    - registers and RAM starting at data flip-flop
+    - 16-bit counter
+#### Project 4
+    - multiplication and I/O handling in assembler language
+#### Project 5
+    - memory, CPU, computer
+#### Software part
+#### Project 6
+    - Hack assembler translating assembler code into machine language
+#### Project 7-8
+    - compiler backend: implementation of a virtual machine (stack-based)
+    - program flow, function calling
+#### Project 10-11
+    - Jack compiler (frontend), based on Jack language grammar
+    - tokenizer, recursive descent parser
+    - symbol table, code generation
+#### Project 12
+    - operating system
+    - implementation of Jack standard library
+    - memory management, math utilities, string and array abstraction, keyboard input, screen drawing (pixels, lines, rectangles)
+
+
+
+## Personal Notes
+## TODO
 
 - remove xml indentation logic and put it in separate parser
-
-## Misc
-- supplied test files can be found at https://drive.google.com/file/d/1oD0WMJRq1UPEFEXWphKXR6paFwWpBS4o/view
-
-# Questions
-1. How are Standard Library Functions found?
-2. check if labels are really unique (built-in labels are func_name$label)
-
-# Notes
-- my Math.divide function rounds towards zero, not negative int like the provided implementation, but in book it's also described like mine
+- clear cursor when program finishes
+- check if labels are really unique (built-in labels are func_name$label)
 - remove multiplication 2qy in Math.divide()
-- it would make sense that the jack compiler removes all vm files beforehand
-- try to implement scrolling
-- clear screen in Output.println commented out for test
-- do i even have to declare static vars for classes I just init in others
-- TODO clear cursor when programm finishes
+- implement best fit instead of first fit in memory alloc
+- make jack compiler remove all vm files beforehand
+- optional: implement screen scrolling
+- check constructor and function behavior at compile and run time
 
-- What's meant by this: Jack arrays are not allocated space on the heap at compile-time but rather
-at run-time, if and when the array’s new function is called. Note that if new
-were a constructor and not a function, the compiler and the OS would have
-allocated the new array to some obscure address in the RAM that we cannot
-control. Like many classical hacks, this trick works because we use the
-array variable without initializing it properly, as is normally done when
-using arrays.
-- check constructor and function behaviour at compile and run time
-- Memory/Main.jack only works when I supply my Array implementation. Probably, because only then, my memory.alloc implementation is used. Is the supplied one erroneous?
-- my defrag algorithm can be optimized be defragmenting after appending, but it's a small difference
-- implement best fit instead of first fit
-- Math.sqrt searches from n/2 instead of n/2-1
+
+## Notes
+- my Math.divide function rounds towards zero, not negative int like the provided implementation, but in book it's also described like mine
+- clear screen in Output.println commented out for test
+- Memory/Main.jack only works when I supply my Array implementation. Is the supplied one different?
+- my defrag algorithm can be optimized by defragmenting after appending, but makes only small difference
+- my square-root algorithm searches from n/2 instead of n/2-1
