@@ -1,7 +1,7 @@
 ## nand2tetris project
 
-This repository contains my implementation of the Hack computer platform, described in the book Elements of Computing Systems.
-In this project a fully-fledged 16-bit computer platform including a compiler for an object-oriented high level language ("Jack") are built from the ground up starting at logic gates. The correctness of the code is ensured by the test scripts supplied by the book authors.
+This repository contains my implementation of the Hack computer platform, described in the book _Elements of Computing Systems_.
+In this project a fully-fledged 16-bit computer platform including a compiler for an object-oriented high level language (_Jack_) are built from the ground up starting at logic gates. The correctness of the code is validated by the test scripts supplied by the book authors.
 
 ### Repo description
 #### Hardware part
@@ -31,7 +31,7 @@ In this project a fully-fledged 16-bit computer platform including a compiler fo
 #### Project 12
     - operating system
     - implementation of Jack standard library
-    - memory management, math utilities, string and array abstraction, keyboard input, screen drawing (pixels, lines, rectangles)
+    - memory management, math utilities, string and array abstractions, keyboard input, screen drawing (pixels, lines, rectangles)
 
 
 
